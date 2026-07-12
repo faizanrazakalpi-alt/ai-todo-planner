@@ -1,0 +1,6 @@
+{
+  "name": "AI Based ToDo Planner",
+  "description": "An intelligent task planner and daily organizer powered by the Gemini API that prioritizes your tasks, schedules custom focus blocks, and tracks habits in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

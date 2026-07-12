@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Main Layout (hidden during loading) -->
+<div id="main-layout" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start hidden">
+  
+  <!-- Left Main Column (2 Columns) -->
+  <div class="lg:col-span-2 space-y-6">
+    {% include "includes/tasks.html" %}
+    {% include "includes/schedule.html" %}
+    {% include "includes/habits.html" %}
+  </div>
+
+  <!-- Right Sidebar (1 Column) -->
+  {% include "includes/sidebar.html" %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

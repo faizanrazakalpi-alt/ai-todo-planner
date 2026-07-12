@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - AI Based ToDo Planner</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8">
+
+  <div
+    class="w-full max-w-md bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-100/40 p-6 sm:p-8 relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-100/50">
+
+    <!-- Top Accent Line -->
+    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+    <!-- Header / Logo -->
+    <div class="flex flex-col items-center text-center mb-8">
+      <div
+        class="bg-gradient-to-tr from-indigo-500 to-purple-600 p-3 rounded-2xl text-white shadow-lg shadow-indigo-500/20 mb-4 animate-bounce-slow">
+        <i data-lucide="brain" class="w-7 h-7"></i>
+      </div>
+      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">AI Based ToDo Planner</h1>
+      <p class="text-xs text-slate-500 mt-1 font-medium tracking-wide uppercase">Circadian Workload Optimizer</p>
+    </div>
+
+    <!-- Custom Auth Tabs -->
+    <div class="flex bg-slate-100 p-1 rounded-2xl mb-6">
+      <button id="tab-login" onclick="switchTab('login')"
+        class="flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-indigo-600 bg-white shadow-sm">
+        Sign In
+      </button>
+      <button id="tab-register" onclick="switchTab('register')"
+        class="flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800">
+        Create Account
+      </button>
+    </div>
+
+    <!-- Notification/Error Alert banner -->
+    <div id="alert-banner" class="mb-5 p-4 rounded-xl text-xs flex items-start gap-2.5 border hidden animate-fadeIn">
+      <i id="alert-icon" data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+      <div class="flex-1">
+        <p id="alert-msg" class="font-medium leading-relaxed"></p>
+      </div>
+      <button onclick="hideAlert()" class="text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Username</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input type="text" id="login-username" required placeholder="Enter your username"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <!-- YEH NAYA EMAIL FIELD YAHAN ADD KARNA HAI -->
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Email</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+            <input type="email" id="login-email" required placeholder="Enter your email"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <!-- Iske baad tumhara Password field aayega -->
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <input type="password" id="login-password" required placeholder="••••••••"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login"
+          class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-indigo-500/15 hover:shadow-xl hover:shadow-indigo-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 text-sm flex items-center justify-center gap-2">
+          <span>Sign In</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Desired Username</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input type="text" id="register-username" placeholder="Choose a unique username"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+            Email
+          </label>
+
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+
+            <input type="email" id="register-email" required placeholder="Enter your email"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Create Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <input type="password" id="register-password" placeholder="At least 6 characters"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Confirm Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </span>
+            <input type="password" id="register-confirm" placeholder="Repeat password"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition text-sm">
+          </div>
+        </div>
+
+        <button type="submit" id="btn-register"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-purple-500/15 hover:shadow-xl hover:shadow-purple-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 text-sm flex items-center justify-center gap-2">
+          <span>Create Account</span>
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- Bottom Disclaimer -->
+      <p class="text-[10px] text-center text-slate-400 mt-6 font-medium">
+        Designed for cognitive flow states & healthy focus cycles.
+      </p>
+
+  </div>
+
+  <script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    let activeTab = 'login';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+
+      // Hide alert
+      hideAlert();
+
+      if (tab === 'login') {
+        tabLogin.className = "flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-indigo-600 bg-white shadow-sm";
+        tabRegister.className = "flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800";
+        formLogin.classList.remove('hidden');
+        formRegister.classList.add('hidden');
+      } else {
+        tabLogin.className = "flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-slate-500 hover:text-slate-800";
+        tabRegister.className = "flex-1 py-2.5 text-sm font-bold rounded-xl transition-all duration-200 text-purple-600 bg-white shadow-sm";
+        formLogin.classList.add('hidden');
+        formRegister.classList.remove('hidden');
+      }
+    }
+
+    function showAlert(message, type = 'error') {
+      const banner = document.getElementById('alert-banner');
+      const msg = document.getElementById('alert-msg');
+      const icon = document.getElementById('alert-icon');
+
+      msg.innerText = message;
+
+      if (type === 'error') {
+        banner.className = "mb-5 p-4 rounded-xl text-xs flex items-start gap-2.5 border bg-rose-50 border-rose-100 text-rose-700 animate-fadeIn";
+        icon.setAttribute('data-lucide', 'alert-triangle');
+      } else {
+        banner.className = "mb-5 p-4 rounded-xl text-xs flex items-start gap-2.5 border bg-emerald-50 border-emerald-100 text-emerald-700 animate-fadeIn";
+        icon.setAttribute('data-lucide', 'check-circle');
+      }
+
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function hideAlert() {
+      document.getElementById('alert-banner').classList.add('hidden');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const usernameInput = document.getElementById('login-username');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const btn = document.getElementById('btn-login');
+
+      const username = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !email || !password) {
+        showAlert("Please enter username, email and password.");;
+        return;
+      }
+
+      // Disable button / Loading State
+      btn.disabled = true;
+      btn.innerHTML = `<span>Checking credentials...</span>`;
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password })
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          window.location.reload();
+        } else {
+          showAlert(result.error || "Login failed. Please try again.");
+          btn.disabled = false;
+          btn.innerHTML = `<span>Sign In</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
+      } catch (err) {
+        showAlert("Network error. Please try again later.");
+        btn.disabled = false;
+        btn.innerHTML = `<span>Sign In</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const usernameInput = document.getElementById('register-username');
+      const emailInput = document.getElementById('register-email');
+      const passwordInput = document.getElementById('register-password');
+      const confirmInput = document.getElementById('register-confirm');
+      const btn = document.getElementById('btn-register');
+
+      const username = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const confirm = confirmInput.value;
+
+      if (!username || !email) {
+        showAlert("Please enter username and email.");
+        return;
+      }
+      if (password.length < 6) {
+        showAlert("Password must be at least 6 characters long.");
+        return;
+      }
+      if (password !== confirm) {
+        showAlert("Passwords do not match.");
+        return;
+      }
+
+      // Disable button / Loading State
+      btn.disabled = true;
+      btn.innerHTML = `<span>Initializing user profile...</span>`;
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password })
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          showAlert("Account initialized successfully! Routing to dashboard...", "success");
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        } else {
+          showAlert(result.error || "Registration failed. Please try again.");
+          btn.disabled = false;
+          btn.innerHTML = `<span>Create Account</span><i data-lucide="sparkles" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
+      } catch (err) {
+        showAlert("Network error. Please try again later.");
+        btn.disabled = false;
+        btn.innerHTML = `<span>Create Account</span><i data-lucide="sparkles" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      }
+    }
+  </script>
+  <style>
+    @keyframes bounceSlow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .animate-bounce-slow {
+      animation: bounceSlow 3s infinite ease-in-out;
+    }
+  </style>
+</body>
+
+</html>

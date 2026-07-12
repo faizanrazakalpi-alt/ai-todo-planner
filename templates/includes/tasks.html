@@ -1,0 +1,113 @@
+<!-- Tasks Planner Section -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+  <!-- Section Header -->
+  <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-800 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500"></i>
+        Daily Workload
+      </h2>
+      <p class="text-xs text-slate-500 mt-1">Manage and sync workloads with the cognitive assistant</p>
+    </div>
+    <div class="flex gap-2 w-full sm:w-auto">
+      <button onclick="toggleAddTaskForm()" class="flex-1 sm:flex-none flex items-center justify-center gap-1 text-sm bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium px-4 py-2 rounded-xl transition">
+        <i data-lucide="plus" class="w-4 h-4"></i> Add Task
+      </button>
+      <button id="ai-btn" onclick="triggerAIPrioritization()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 text-sm bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-medium px-4 py-2 rounded-xl shadow-sm transition">
+        <i data-lucide="brain" class="w-4 h-4" id="ai-btn-icon"></i>
+        <span id="ai-btn-text">AI Prioritize</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Task Form -->
+  <form id="task-form" onsubmit="handleTaskSubmit(event)" class="p-6 bg-slate-50 border-b border-slate-100 hidden animate-fadeIn">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Task Title *</label>
+          <input type="text" id="task-title" required placeholder="e.g., Code API validation middleware" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Description (Optional)</label>
+          <textarea id="task-desc" placeholder="Add notes, criteria or links..." rows="3" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+          <select id="task-category" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Health">Health</option>
+            <option value="Study">Study</option>
+            <option value="Admin">Admin</option>
+            <option value="Finance">Finance</option>
+            <option value="Class">Class</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Coding">Coding</option>
+            <option value="Learning">Learning</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Due Date</label>
+          <input type="date" id="task-duedate" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Est. Duration (mins)</label>
+          <input type="number" id="task-duration" required min="5" max="480" step="5" value="30" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Manual Priority</label>
+          <select id="task-priority" class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 flex justify-end gap-2">
+      <button type="button" onclick="toggleAddTaskForm()" class="text-sm text-slate-500 font-medium px-4 py-2 hover:bg-slate-100 rounded-xl transition">Cancel</button>
+      <button type="submit" class="text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-xl shadow-sm transition">Add Workload Item</button>
+    </div>
+  </form>
+
+  <!-- Filters & Sorting Bar -->
+  <div class="p-4 bg-slate-50/50 border-b border-slate-100 flex flex-col md:flex-row gap-3 items-center justify-between">
+    <div class="relative w-full md:w-64">
+      <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+      <input type="text" id="task-search" oninput="render()" placeholder="Search tasks..." class="w-full pl-9 pr-4 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 transition" />
+    </div>
+
+    <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end">
+      <select id="filter-category" onchange="render()" class="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none">
+        <option value="All">All Categories</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Health">Health</option>
+        <option value="Study">Study</option>
+        <option value="Admin">Admin</option>
+        <option value="Finance">Finance</option>
+      </select>
+
+      <div class="bg-white border border-slate-200 rounded-lg p-0.5 flex gap-1">
+        <button id="btn-status-all" onclick="setFilterStatus('all')" class="px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-500 hover:text-slate-800">All</button>
+        <button id="btn-status-pending" onclick="setFilterStatus('pending')" class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-indigo-50 text-indigo-700">Pending</button>
+        <button id="btn-status-completed" onclick="setFilterStatus('completed')" class="px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-500 hover:text-slate-800">Done</button>
+      </div>
+
+      <select id="sort-by" onchange="render()" class="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none">
+        <option value="aiScore">Sort: AI Score</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="newest">Sort: Newest</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Task Items Container -->
+  <div id="tasks-list" class="divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
+    <!-- Rendered Dynamically -->
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<!-- Chrono-Schedule Timeline -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  
+  <!-- Timeline Mapped Blocks (2 Columns) -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:col-span-2">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h3 class="font-semibold text-slate-800 flex items-center gap-2">
+          <i data-lucide="calendar" class="w-5 h-5 text-indigo-500"></i>
+          AI Chrono-Schedule
+        </h3>
+        <p class="text-xs text-slate-500 mt-0.5">Sequential circadian energy focus blocks</p>
+      </div>
+      <span class="text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-600 px-2 py-1 rounded-md flex items-center gap-1">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Optimal Day
+      </span>
+    </div>
+
+    <div id="schedule-container" class="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-slate-100">
+      <!-- Rendered Dynamically -->
+    </div>
+  </div>
+
+  <!-- Focus Zone Timer (1 Column) -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-semibold text-slate-800 flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-4 h-4 text-indigo-500"></i>
+          Focus Zone
+        </h3>
+        <button onclick="toggleMute()" class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-lg transition" id="mute-btn" title="Toggle Alarm Chime">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="text-center space-y-6">
+        <!-- Progress Circle Timer -->
+        <div class="relative w-40 h-40 mx-auto flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90">
+            <circle cx="80" cy="80" r="74" class="stroke-slate-100 fill-none" stroke-width="4" />
+            <circle cx="80" cy="80" r="74" id="timer-progress-ring" class="stroke-indigo-500 fill-none transition-all duration-300" stroke-width="5" stroke-dasharray="465" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-text" class="text-3xl font-extrabold text-slate-800 tracking-tight font-mono">25:00</span>
+            <span id="timer-sub" class="text-[9px] font-bold text-slate-400 block uppercase tracking-wider mt-1">Focus Timer</span>
+          </div>
+        </div>
+
+        <!-- Current block task association -->
+        <div class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-xl inline-block max-w-full">
+          <span class="text-[9px] text-slate-400 font-semibold block uppercase tracking-wider">Current Priority</span>
+          <span id="active-block-label" class="text-xs font-semibold text-slate-700 truncate block mt-0.5">Select a Block</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center items-center gap-4">
+          <button onclick="resetTimer()" class="p-3 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 rounded-xl transition border border-slate-100" title="Reset Timer">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+          <button id="play-pause-btn" onclick="toggleTimer()" class="p-4 text-white bg-indigo-600 hover:bg-indigo-700 rounded-2xl shadow-md transition shadow-indigo-500/20" title="Play">
+            <i data-lucide="play" class="w-5 h-5 fill-white ml-0.5" id="play-pause-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Associated task checklist in timer -->
+    <div id="associated-tasks-box" class="mt-6 border-t border-slate-100 pt-4 space-y-2 hidden">
+      <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Block Tasks</span>
+      <div id="associated-tasks-list" class="space-y-1.5 max-h-36 overflow-y-auto">
+        <!-- Filled Dynamically -->
+      </div>
+    </div>
+  </div>
+
+</div>
